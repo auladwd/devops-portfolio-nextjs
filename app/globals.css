@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* ── CSS custom properties ─────────────────────────────────── */
+:root {
+  --bg: #0a0e1a;
+  --bg2: #0f1525;
+  --bg3: #141929;
+  --card: #141d35;
+  --card2: #1a2340;
+  --border: #1e2d50;
+  --border2: #2a3f6f;
+  --text: #e8edf8;
+  --text2: #8899bb;
+  --text3: #556680;
+  --accent: #4f8ef7;
+  --accent2: #7c3aed;
+  --accent3: #06d6a0;
+  --accent4: #f59e0b;
+  --grad: linear-gradient(135deg, #4f8ef7, #7c3aed);
+}
+
+[data-theme="light"] {
+  --bg: #f0f4ff;
+  --bg2: #e8edf8;
+  --bg3: #dde5f5;
+  --card: #fff;
+  --card2: #f5f8ff;
+  --border: #d0daf0;
+  --border2: #b0c0e0;
+  --text: #0f1525;
+  --text2: #3a4a70;
+  --text3: #7080a0;
+  --accent: #2563eb;
+  --accent2: #6d28d9;
+  --accent3: #059669;
+  --accent4: #d97706;
+}
+
+/* ── Base ──────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border2);
+  border-radius: 2px;
+}
+
+/* ── Animations ────────────────────────────────────────────── */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s infinite;
+}
+.animate-blink {
+  animation: blink 0.7s infinite;
+}
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ── Scroll-reveal ─────────────────────────────────────────── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Gradient text ─────────────────────────────────────────── */
+.grad-text {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Skill bars ────────────────────────────────────────────── */
+.skill-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--grad);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.skill-fill.animated {
+  transform: scaleX(1);
+}
+
+/* ── Card hover util ───────────────────────────────────────── */
+.card-hover {
+  transition:
+    border-color 0.25s,
+    transform 0.25s,
+    background 0.25s;
+}
+.card-hover:hover {
+  border-color: var(--accent) !important;
+  transform: translateY(-4px);
+}
+
+/* ── Timeline line ─────────────────────────────────────────── */
+.timeline-line::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--accent),
+    var(--accent2),
+    var(--accent3)
+  );
+}
